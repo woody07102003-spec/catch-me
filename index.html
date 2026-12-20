@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#ff5c8a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Не догонишь!">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<link rel="stylesheet" href="assets/style.css">
+<title>Не догонишь!</title>
+</head>
+<body class="menu-page">
+<main id="menu">
+  <h1>Не догонишь!</h1>
+  <p class="sub">мини-игры про побег</p>
+
+  <a class="card" href="field.html">
+    <span class="card-title">Поле</span>
+    <span class="card-sub">води девушку пальцем и собирай букеты — а он всё ближе</span>
+  </a>
+  <a class="card" href="lanes.html">
+    <span class="card-title">Три полосы</span>
+    <span class="card-sub">свайпай вверх-вниз между полосами и не споткнись</span>
+  </a>
+  <p class="foot">открывается в Safari → «На экран „Домой“»</p>
+</main>
+<script>
+if ('serviceWorker' in navigator) {
+  addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); });
+}
+</script>
+</body>
+</html>

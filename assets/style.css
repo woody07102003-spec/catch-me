@@ -1,0 +1,122 @@
+:root { color-scheme: light; }
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: #ffe3ee;
+  color: #3a2233;
+  font-family: -apple-system, system-ui, "Segoe UI", sans-serif;
+}
+body {
+  overscroll-behavior: none;
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+#game {
+  display: block;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  touch-action: none;
+}
+#hint {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: calc(58px + env(safe-area-inset-bottom));
+  margin: 0;
+  padding: 0 16px;
+  text-align: center;
+  font-size: 14px;
+  opacity: .95;
+  color: #ffffff;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
+  pointer-events: none;
+  transition: opacity .25s;
+}
+#hint.off { opacity: 0; }
+/* Кнопка «назад в меню» поверх игры */
+.back {
+  position: fixed;
+  bottom: calc(env(safe-area-inset-bottom) + 14px);
+  right: 14px;
+  z-index: 5;
+  padding: 8px 14px;
+  font-size: 13px;
+  color: #8a3c58;
+  text-decoration: none;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.78);
+  box-shadow: 0 2px 8px rgba(120, 40, 70, 0.18);
+  -webkit-tap-highlight-color: transparent;
+}
+.back:active { color: #d92b63; }
+/* Меню выбора игры */
+body.menu-page {
+  overflow: auto;
+  touch-action: auto;
+  overscroll-behavior: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: calc(env(safe-area-inset-top) + 24px) 20px calc(env(safe-area-inset-bottom) + 24px);
+  background: linear-gradient(160deg, #ffe3ee 0%, #ffe9d8 55%, #e6f2ff 100%);
+}
+#menu {
+  width: min(420px, 100%);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  text-align: center;
+}
+#menu h1 {
+  margin: 0;
+  font-size: 32px;
+  font-weight: 800;
+  color: #b81f5c;
+  letter-spacing: 0.2px;
+}
+#menu .sub {
+  margin: -6px 0 10px;
+  font-size: 14px;
+  color: rgba(58, 34, 51, 0.6);
+}
+#menu .card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  align-items: flex-start;
+  text-align: left;
+  padding: 20px 22px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.82);
+  border: 1px solid rgba(184, 31, 92, 0.16);
+  box-shadow: 0 6px 18px rgba(184, 31, 92, 0.10);
+  text-decoration: none;
+  color: inherit;
+  transition: transform .12s, border-color .12s;
+}
+#menu .card:active { transform: scale(0.98); border-color: #ff5c8a; }
+#menu .card-title { font-size: 20px; font-weight: 700; color: #b81f5c; }
+#menu .card-sub { font-size: 13px; color: rgba(58, 34, 51, 0.62); }
+#menu .foot {
+  margin-top: 10px;
+  font-size: 12px;
+  color: rgba(58, 34, 51, 0.5);
+}
+/* Зонд safe-area: из JS читаем padding-top/bottom, чтобы HUD не лез под вырез */
+#safe-probe {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  padding-top: env(safe-area-inset-top);
+  padding-bottom: env(safe-area-inset-bottom);
+  visibility: hidden;
+  pointer-events: none;
+}

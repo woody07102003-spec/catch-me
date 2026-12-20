@@ -32,4 +32,7 @@ build/
 # Логи и временное
 *.log
 tmp/
-.cache/
+*.cache/
+
+# Playwright CLI
+.playwright-cli/
