@@ -46,6 +46,9 @@ Safari → Настройки → Safari → Дополнения → Данны
   `assets/style.css`, `assets/icon-180.png` → **200**;
 - в живом `field.js` есть `caughtAtNow` (5 вхождений), в `lanes_core.js` — `FLOWER_GAP` (3);
 - в живом `index.html` — заголовок «Не догонишь!».
+- После добавления фото друга (коммит «фото»): `assets/friend-photo.png` на Pages → 200,
+  в живых `field.html`/`lanes.html` `__FRIEND_PHOTO = true`, `sw.js` VERSION `catch-me-v2`;
+  локально Playwright: `spriteReady: true`, размер 209×512, экраны поимки с фото проверены скриншотом.
 - Локально до деплоя: node-тесты 13 + 18 PASS; puppeteer-прогон (playwright-cli) на 390×844 —
   джойстик двигает девушку, свайп меняет полосу, поимка → тап → новый раунд, синтетический
   `resize` не гасит канвас, `__errbar` не появился, консоль 0 ошибок.

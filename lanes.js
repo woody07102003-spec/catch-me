@@ -157,6 +157,13 @@
     ctx.bezierCurveTo(x + r * 0.62, y - r * 1.15, x + r * 1.45, y - r * 0.15, x, y + r * 0.95);
     ctx.closePath();
   }
+  function panel(x, y, w, h, r, fill) {
+    ctx.beginPath();
+    if (ctx.roundRect) ctx.roundRect(x, y, w, h, r); else ctx.rect(x, y, w, h);
+    ctx.fillStyle = fill;
+    ctx.fill();
+  }
+
   function txt(s, x, y, font, fill, align, stroke, lw) {
     ctx.font = font;
     ctx.textAlign = align || 'left';
@@ -696,7 +703,7 @@
     const isRecord = sim.meters >= state.best - 0 && sim.meters > 0;
     if (isRecord) { state.best = sim.meters; saveBest(state.best); }
 
-    const cy = h * 0.21;
+    const cy = Math.max(h * 0.21, state.safeTop + 200);
     if (state.spriteReady) {
       const img = state.sprite;
       const hgt = 180;
@@ -711,6 +718,8 @@
     heart(w / 2 - 132, ty - 4, 12); ctx.fillStyle = '#ff7aa5'; ctx.fill();
     heart(w / 2 + 132, ty - 4, 12); ctx.fillStyle = '#ff7aa5'; ctx.fill();
 
+    const pw = Math.min(280, w - 40);
+    panel(w / 2 - pw / 2, ty + 26, pw, 86, 16, 'rgba(24,10,26,0.38)');
     txt('пробежала ' + sim.meters + ' м', w / 2, ty + 44,
       '600 18px -apple-system, system-ui, sans-serif', '#ffffff', 'center');
     txt('букетов: ' + sim.flowers, w / 2, ty + 70,

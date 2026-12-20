@@ -1,6 +1,6 @@
 // sw.js — сеть в приоритете, HTTP-кеш обходим (cache:'reload'), чтобы новые
 // деплои Pages доходили до установленного на домашний экран приложения сразу.
-const VERSION = 'catch-me-v1';
+const VERSION = 'catch-me-v2';
 const PRECACHE = [
   './',
   './index.html',

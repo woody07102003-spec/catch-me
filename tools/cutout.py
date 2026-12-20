@@ -16,14 +16,16 @@ Put libs/ and the model next to this script. Output: transparent PNG, crop to al
 height 512 (aspect kept), centred on a 512px-high canvas.
 """
 import sys, os
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "libs"))
+_HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.environ.get("CUTOUT_LIBS") or os.path.join(_HERE, "libs"))
 import numpy as np
 from PIL import Image, ImageFilter
 from collections import deque
 import onnxruntime as ort
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-MODEL = os.path.join(HERE, "u2netp.onnx")
+LIBS = os.environ.get("CUTOUT_LIBS") or os.path.join(HERE, "libs")
+MODEL = os.environ.get("CUTOUT_MODEL") or os.path.join(HERE, "u2netp.onnx")
 
 
 def run_mask(img: Image.Image) -> np.ndarray:
